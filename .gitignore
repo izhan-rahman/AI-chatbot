@@ -1,0 +1,10 @@
+# Ignore Python environments
+venv/
+chatbot-env/
+
+# Byte-compiled files
+__pycache__/
+*.pyc
+
+# IDE/editor folders
+.vscode/

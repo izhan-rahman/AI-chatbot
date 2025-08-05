@@ -1,0 +1,237 @@
+{
+  "intents": [
+    {
+      "tag": "greeting",
+      "patterns": [
+        "Hi", "Hello", "Good morning", "Good evening", "Hey there",
+        "What's up", "How are you", "Is anyone there", "Hi there",
+        "Greetings", "Good day", "Welcome", "Hey", "Hello there",
+        "I need help", "Can you help me", "I have a problem"
+      ],
+      "responses": [
+        "Hello! I'm here to help you with any issues you're experiencing. What problem can I assist you with today? 🛠️",
+        "Hi there! I'm your problem-solving assistant. What's troubling you with your order or our website?",
+        "Welcome! I'll help you step-by-step to resolve any issue. What seems to be the problem?",
+        "Hello! Let's solve your problem together. Could you describe what's not working for you?"
+      ],
+      "context": "problem_identification"
+    },
+    {
+      "tag": "shipping_problem",
+      "patterns": [
+        "My order hasn't arrived", "Package not delivered", "Where is my order",
+        "Shipping problem", "Delivery issue", "Order is late", "Not received order",
+        "Tracking shows delivered but not received", "Wrong delivery address",
+        "Package is missing", "Shipment delayed", "Order stuck in transit"
+      ],
+      "responses": [
+        "I understand your shipping concern. Let me help you track this down step by step. First, could you provide your order number? 📦",
+        "Shipping issues can be frustrating! To assist you better, I need your order number. Do you have it handy?",
+        "Let's solve this shipping problem together. I'll need your order number to check the status and find a solution."
+      ],
+      "context": "shipping_troubleshooting",
+      "follow_up": "order_number_request"
+    },
+    {
+      "tag": "order_number_provided",
+      "patterns": [
+        "My order number is", "Order #", "ORD", "Here's my order number",
+        "The order number is", "It's", "Order ID", "Reference number"
+      ],
+      "responses": [
+        "Thank you for providing the order number. Let me check the shipping status for you. Here's what I found:\n\n📍 **Current Status**: In Transit\n🚚 **Last Update**: Arrived at sorting facility\n📅 **Expected Delivery**: Tomorrow by 6 PM\n\nThe delay seems to be due to high shipping volume. Would you like me to:\n\n1️⃣ Contact the shipping carrier for an exact update\n2️⃣ Arrange priority delivery\n3️⃣ Process a refund if you don't want to wait\n\nWhich option works best for you?"
+      ],
+      "context": "shipping_resolution_options"
+    },
+    {
+      "tag": "add_to_cart_problem",
+      "patterns": [
+        "Can't add to cart", "Add to cart not working", "Cart problems",
+        "Unable to add item", "Add to cart button broken", "Cart error",
+        "Product won't add to cart", "Shopping cart issue", "Checkout problem",
+        "Cart not updating", "Items disappearing from cart"
+      ],
+      "responses": [
+        "I see you're having trouble adding items to your cart. This is usually an easy fix! Let's troubleshoot step by step:\n\n🔍 **Step 1**: Which product are you trying to add?\n\nOnce you tell me the product, I'll guide you through the next steps to resolve this."
+      ],
+      "context": "cart_troubleshooting",
+      "follow_up": "product_identification"
+    },
+    {
+      "tag": "product_identification",
+      "patterns": [
+        "The product is", "I'm trying to add", "Product name", "Item called",
+        "It's the", "Product:", "Item:", "Trying to buy"
+      ],
+      "responses": [
+        "Got it! Let me help you add that product to your cart. Here are the most common solutions:\n\n🛠️ **Try these steps in order:**\n\n1️⃣ **Clear your browser cache and cookies**\n2️⃣ **Try a different browser** (Chrome, Firefox, Safari)\n3️⃣ **Disable browser extensions** temporarily\n4️⃣ **Check if the item is in stock**\n\nTry step 1 first and let me know if it works. If not, we'll move to step 2. Does clearing your cache solve the problem?"
+      ],
+      "context": "cart_solution_progress"
+    },
+    {
+      "tag": "solution_worked",
+      "patterns": [
+        "Yes it worked", "That fixed it", "Problem solved", "It's working now",
+        "Thank you that worked", "Fixed", "Solved", "Yes", "Working",
+        "Perfect", "Great", "Success", "That did it"
+      ],
+      "responses": [
+        "Excellent! I'm so glad we got that sorted out for you! 🎉\n\nIs there anything else I can help you with today? If you need further assistance, I'm here to help step-by-step with any other issues.",
+        "Perfect! Problem solved successfully! 👍\n\nDon't hesitate to reach out if you encounter any other issues. I'm always here to help guide you through solutions."
+      ],
+      "context": "problem_resolved"
+    },
+    {
+      "tag": "solution_failed",
+      "patterns": [
+        "Still not working", "Didn't work", "Same problem", "Not fixed",
+        "Still broken", "No change", "Problem persists", "Not solved",
+        "Still having issues", "Doesn't work", "Failed"
+      ],
+      "responses": [
+        "No worries! Let's try the next solution. Since step 1 didn't work, let's move to:\n\n🔄 **Step 2: Try a different browser**\n\nPlease try using Chrome, Firefox, or Safari (whichever you're not currently using). Sometimes browser compatibility causes cart issues.\n\nAfter trying a different browser, let me know if the add to cart function works. If not, we have more solutions ready!"
+      ],
+      "context": "cart_solution_step2"
+    },
+    {
+      "tag": "payment_failed",
+      "patterns": [
+        "Payment not working", "Card declined", "Payment failed", "Can't pay",
+        "Payment error", "Transaction failed", "Card not accepted",
+        "Payment processing error", "Checkout failing", "Can't complete purchase",
+        "Payment method rejected", "Billing problem"
+      ],
+      "responses": [
+        "Payment issues can be frustrating! Let's resolve this step by step. I need to understand the exact problem:\n\n💳 **What's happening exactly?**\n\n1️⃣ Card being declined?\n2️⃣ Payment page not loading?\n3️⃣ Error message appearing?\n4️⃣ Payment processing but not completing?\n\nPlease tell me which situation matches your experience, and I'll provide the specific solution."
+      ],
+      "context": "payment_troubleshooting"
+    },
+    {
+      "tag": "card_declined",
+      "patterns": [
+        "Card declined", "Declined", "Card rejected", "Card not accepted",
+        "Bank declined", "Payment declined", "Transaction declined",
+        "Card issue", "Banking problem"
+      ],
+      "responses": [
+        "Card declines can happen for several reasons. Let's solve this systematically:\n\n🏦 **Common solutions for declined cards:**\n\n1️⃣ **Check with your bank** - They might have blocked the transaction for security\n2️⃣ **Verify card details** - Double-check the number, expiry date, and CVV\n3️⃣ **Try a different card** - Use another credit/debit card\n4️⃣ **Check available balance/credit limit**\n\nWhich of these would you like to try first? I recommend starting with #1 - calling your bank to ensure the transaction isn't blocked."
+      ],
+      "context": "payment_solution_progress"
+    },
+    {
+      "tag": "return_problem",
+      "patterns": [
+        "Want to return", "Return item", "Product defective", "Wrong item",
+        "Damaged product", "Refund request", "Exchange item", "Product broken",
+        "Not as described", "Quality issue", "Return policy", "Money back"
+      ],
+      "responses": [
+        "I'll help you with your return request right away! Let's make this as smooth as possible:\n\n📦 **Return Process - Step by Step:**\n\n**Step 1**: Tell me what's wrong with the product:\n\n1️⃣ **Defective/Broken** - Product doesn't work\n2️⃣ **Wrong Item** - Received different product\n3️⃣ **Damaged** - Item arrived damaged\n4️⃣ **Not as described** - Different from website\n\nWhich category describes your situation? This helps me provide the exact return process for your case."
+      ],
+      "context": "return_troubleshooting"
+    },
+    {
+      "tag": "defective_product",
+      "patterns": [
+        "Defective", "Broken", "Not working", "Faulty", "Malfunctioning",
+        "Product broken", "Doesn't work", "Stopped working", "Product failure"
+      ],
+      "responses": [
+        "I'm sorry your product is defective! We'll get this resolved quickly:\n\n🔧 **Defective Product Resolution:**\n\n**Immediate Solutions:**\n1️⃣ **Instant Replacement** - We'll send a new one right away\n2️⃣ **Full Refund** - Money back within 3-5 business days\n3️⃣ **Store Credit** - Credit for future purchases with 10% bonus\n\n**What you need to do:**\n📋 Take a photo of the defective product\n📧 Email it to returns@yourstore.com with your order number\n\nWhich resolution option would you prefer? We'll process it immediately once we receive your photo."
+      ],
+      "context": "defective_resolution"
+    },
+    {
+      "tag": "website_not_working",
+      "patterns": [
+        "Website not loading", "Site down", "Page not working", "Can't access",
+        "Website broken", "Site not responding", "Loading error", "Website issue",
+        "Can't browse", "Site error", "Website slow", "Page won't load"
+      ],
+      "responses": [
+        "Technical issues with our website can be frustrating! Let's get you back to shopping quickly:\n\n🔧 **Website Troubleshooting - Step by Step:**\n\n**Step 1 - Quick Fixes:**\n1️⃣ **Refresh the page** (F5 or Ctrl+R)\n2️⃣ **Clear browser cache** (Ctrl+Shift+Delete)\n3️⃣ **Try incognito/private mode**\n\nTry these first and let me know if the website loads properly. If not, I have more advanced solutions ready!"
+      ],
+      "context": "website_troubleshooting"
+    },
+    {
+      "tag": "account_locked",
+      "patterns": [
+        "Account locked", "Can't login", "Password not working", "Account blocked",
+        "Login problem", "Forgot password", "Account access", "Can't sign in",
+        "Login failed", "Account suspended", "Authentication error"
+      ],
+      "responses": [
+        "Let's get your account access restored quickly! I'll guide you through the solution:\n\n🔐 **Account Access Recovery:**\n\n**Step 1**: What's the exact issue?\n1️⃣ **Forgot password** - Need to reset it\n2️⃣ **Account locked** - Too many failed attempts\n3️⃣ **Email not recognized** - Using wrong email\n4️⃣ **Account suspended** - Violation notice\n\nWhich situation matches yours? I'll provide the specific steps to resolve it immediately."
+      ],
+      "context": "account_recovery"
+    },
+    {
+      "tag": "forgot_password",
+      "patterns": [
+        "Forgot password", "Reset password", "Password reset", "Can't remember password",
+        "Lost password", "New password", "Password recovery", "Change password"
+      ],
+      "responses": [
+        "Password reset is easy! Let me walk you through it:\n\n🔑 **Password Reset - Simple Steps:**\n\n**Step 1**: Go to the login page\n**Step 2**: Click 'Forgot Password' link\n**Step 3**: Enter your email address\n**Step 4**: Check your email for reset link\n**Step 5**: Click the link and create new password\n\n**Tip**: Check spam folder if you don't see the email within 5 minutes.\n\nHave you tried these steps? If you're stuck on any step, let me know and I'll provide more specific help!"
+      ],
+      "context": "password_reset_guidance"
+    },
+    {
+      "tag": "escalate_to_human",
+      "patterns": [
+        "Need human help", "Talk to agent", "Speak to representative", "Customer service",
+        "Human agent", "Live agent", "Real person", "Manager", "Supervisor",
+        "Connect me to support", "Human assistance", "Escalate"
+      ],
+      "responses": [
+        "I understand you'd like to speak with a human agent. I'm connecting you now!\n\n🎧 **Connecting to Customer Service:**\n\n📞 **Phone Support**: +1-800-XXX-XXXX\n💬 **Live Chat**: Connecting you now...\n📧 **Email**: support@yourstore.com\n\n**Your case summary has been sent to the agent including:**\n✅ Your problem description\n✅ Solutions we've tried\n✅ Your order/account information\n\n**Average wait time**: 2-3 minutes\n\nA human agent will assist you shortly with your specific issue!"
+      ],
+      "context": "human_escalation"
+    },
+    {
+      "tag": "multiple_issues",
+      "patterns": [
+        "Multiple problems", "Several issues", "More than one problem", "Different issues",
+        "Another problem", "Also having trouble", "Multiple concerns", "Various issues"
+      ],
+      "responses": [
+        "I see you have multiple issues to resolve. No problem! Let's tackle them one by one systematically:\n\n📋 **Multiple Issue Resolution:**\n\nLet's prioritize your problems:\n1️⃣ **Most urgent** - What needs immediate attention?\n2️⃣ **Secondary** - What can wait a bit?\n\nTell me your most pressing issue first, and we'll solve it completely before moving to the next one. This ensures each problem gets full attention and proper resolution.\n\nWhat's your #1 priority issue right now?"
+      ],
+      "context": "multiple_problem_triage"
+    },
+    {
+      "tag": "satisfaction_check",
+      "patterns": [
+        "Thanks", "Thank you", "Appreciate it", "Helpful", "Great service",
+        "Problem solved", "All good", "Working now", "Fixed"
+      ],
+      "responses": [
+        "Wonderful! I'm so glad we could resolve your issue together! 🎉\n\n📊 **Quick Satisfaction Check:**\n\nBefore you go, could you rate your experience?\n⭐⭐⭐⭐⭐ **Excellent** - Problem solved quickly\n⭐⭐⭐⭐ **Good** - Helpful but took some time\n⭐⭐⭐ **Okay** - Eventually solved\n⭐⭐ **Poor** - Not fully resolved\n⭐ **Bad** - Unsatisfied\n\nYour feedback helps us improve! Is there anything else I can help you with today?"
+      ],
+      "context": "feedback_collection"
+    },
+    {
+      "tag": "no_more_help",
+      "patterns": [
+        "No thanks", "That's all", "Nothing else", "All good", "I'm done",
+        "No more help needed", "That's everything", "All set", "Good to go"
+      ],
+      "responses": [
+        "Perfect! It was my pleasure helping you solve your issue step-by-step! 😊\n\n💡 **Remember for future:**\n- I'm available 24/7 for any problems\n- I always provide step-by-step solutions\n- If needed, I can connect you to human agents\n\n📞 **Quick Contact Info:**\n- Support Email: support@yourstore.com\n- Phone: +1-800-XXX-XXXX\n\nHave a great day and happy shopping! 🛍️✨"
+      ],
+      "context": "conversation_end"
+    },
+    {
+      "tag": "goodbye",
+      "patterns": [
+        "Bye", "Goodbye", "See you later", "Thanks", "Thank you",
+        "That's all", "Exit", "End chat", "Close", "Have a good day",
+        "Take care", "Farewell", "Until next time", "See you"
+      ],
+      "responses": [
+        "Thank you for letting me help solve your problem! 👋\n\nRemember: I'm always here when you need step-by-step problem solving. Don't hesitate to return if any issues come up!\n\nHave a wonderful day! 🌟"
+      ],
+      "context": "farewell"
+    }
+  ]
+}
